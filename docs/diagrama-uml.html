@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagrama de Classes UML</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      min-height: 100vh;
+    }
+    svg {
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="30 35 900 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Realization Marker (Hollow Triangle) -->
+      <marker id="uml-triangle" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+        <polygon points="1 1, 13 6, 1 11" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+      </marker>
+      <!-- Dependency Marker (Open Arrow) -->
+      <marker id="uml-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <polyline points="2 1, 10 5, 2 9" fill="none" stroke="#2d3142" stroke-width="1.4"/>
+      </marker>
+    </defs>
+
+    <!-- ================= RELACIONAMENTOS ================= -->
+
+    <!-- Dependencia: TransacaoFactory -> ITransacao -->
+    <line x1="390" y1="105" x2="570" y2="105" stroke="#2d3142" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#uml-open)"/>
+    <rect x="445" y="93" width="70" height="18" rx="4" fill="#ffffff" stroke="#ced4da" stroke-width="0.8"/>
+    <text x="480" y="106" fill="#5c677d" font-size="9" font-family="'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">«instancia»</text>
+
+    <!-- Barramento de Realizacao (Implements) -->
+    <!-- Vertical da Interface ate o barramento -->
+    <line x1="710" y1="210" x2="710" y2="162" stroke="#2d3142" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#uml-triangle)"/>
+    <!-- Linha horizontal do barramento -->
+    <line x1="160" y1="210" x2="780" y2="210" stroke="#2d3142" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <!-- Conectores verticais subindo das classes para o barramento -->
+    <line x1="160" y1="260" x2="160" y2="210" stroke="#2d3142" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <line x1="470" y1="260" x2="470" y2="210" stroke="#2d3142" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <line x1="780" y1="260" x2="780" y2="210" stroke="#2d3142" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+    <!-- ================= CLASSES (TOP ROW) ================= -->
+
+    <!-- Class: TransacaoFactory -->
+    <g id="class-transacao-factory">
+      <rect x="50" y="60" width="340" height="90" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+      <rect x="50" y="60" width="340" height="34" rx="6" fill="#f1f3f5"/>
+      <rect x="50" y="88" width="340" height="6" fill="#f1f3f5"/>
+      <line x1="50" y1="94" x2="390" y2="94" stroke="#2d3142" stroke-width="1.2"/>
+      <text x="220" y="82" fill="#2d3142" font-size="12" font-weight="700" font-family="'Segoe UI', sans-serif" text-anchor="middle">TransacaoFactory</text>
+      <text x="66" y="122" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ obterTransacao(transacao: String): ITransacao</text>
+    </g>
+
+    <!-- Interface: ITransacao -->
+    <g id="interface-itransacao">
+      <rect x="580" y="50" width="260" height="110" rx="6" fill="rgba(217,83,47,0.04)" stroke="#d9532f" stroke-width="1.6"/>
+      <rect x="580" y="50" width="260" height="42" rx="6" fill="rgba(217,83,47,0.12)"/>
+      <rect x="580" y="86" width="260" height="6" fill="rgba(217,83,47,0.12)"/>
+      <line x1="580" y1="92" x2="840" y2="92" stroke="#d9532f" stroke-width="1.2"/>
+      <text x="710" y="68" fill="#d9532f" font-size="9" font-family="Consolas, monospace" font-weight="600" text-anchor="middle">«interface»</text>
+      <text x="710" y="84" fill="#2d3142" font-size="12.5" font-weight="700" font-family="'Segoe UI', sans-serif" text-anchor="middle">ITransacao</text>
+      <text x="596" y="116" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ executar(): String</text>
+      <text x="596" y="138" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ estornar(): String</text>
+    </g>
+
+    <!-- ================= CLASSES (MIDDLE ROW) ================= -->
+
+    <!-- Class: TransacaoPix -->
+    <g id="class-transacao-pix">
+      <rect x="50" y="260" width="220" height="95" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+      <rect x="50" y="260" width="220" height="34" rx="6" fill="#f8f9fa"/>
+      <rect x="50" y="288" width="220" height="6" fill="#f8f9fa"/>
+      <line x1="50" y1="294" x2="270" y2="294" stroke="#2d3142" stroke-width="1.2"/>
+      <text x="160" y="282" fill="#2d3142" font-size="12" font-weight="700" font-family="'Segoe UI', sans-serif" text-anchor="middle">TransacaoPix</text>
+      <text x="64" y="318" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ executar(): String</text>
+      <text x="64" y="338" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ estornar(): String</text>
+    </g>
+
+    <!-- Class: TransacaoBoleto -->
+    <g id="class-transacao-boleto">
+      <rect x="360" y="260" width="220" height="95" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+      <rect x="360" y="260" width="220" height="34" rx="6" fill="#f8f9fa"/>
+      <rect x="360" y="288" width="220" height="6" fill="#f8f9fa"/>
+      <line x1="360" y1="294" x2="580" y2="294" stroke="#2d3142" stroke-width="1.2"/>
+      <text x="470" y="282" fill="#2d3142" font-size="12" font-weight="700" font-family="'Segoe UI', sans-serif" text-anchor="middle">TransacaoBoleto</text>
+      <text x="374" y="318" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ executar(): String</text>
+      <text x="374" y="338" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ estornar(): String</text>
+    </g>
+
+    <!-- Class: TransacaoCartaoCredito -->
+    <g id="class-transacao-cartao">
+      <rect x="670" y="260" width="240" height="95" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+      <rect x="670" y="260" width="240" height="34" rx="6" fill="#f8f9fa"/>
+      <rect x="670" y="288" width="240" height="6" fill="#f8f9fa"/>
+      <line x1="670" y1="294" x2="910" y2="294" stroke="#2d3142" stroke-width="1.2"/>
+      <text x="790" y="282" fill="#2d3142" font-size="12" font-weight="700" font-family="'Segoe UI', sans-serif" text-anchor="middle">TransacaoCartaoCredito</text>
+      <text x="684" y="318" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ executar(): String</text>
+      <text x="684" y="338" fill="#2d3142" font-size="10.5" font-family="Consolas, monospace">+ estornar(): String</text>
+    </g>
+
+    <!-- ================= CLASSE DE TESTE INVALIDO ================= -->
+
+    <!-- Nota explicativa -->
+    <g id="note-emprestimo">
+      <rect x="340" y="410" width="280" height="75" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="355" y="432" fill="#b45309" font-size="10" font-weight="700" font-family="'Segoe UI', sans-serif">Nota de Teste:</text>
+      <text x="355" y="450" fill="#78350f" font-size="9.5" font-family="'Segoe UI', sans-serif">A classe TransacaoEmprestimo não implementa</text>
+      <text x="355" y="466" fill="#78350f" font-size="9.5" font-family="'Segoe UI', sans-serif">ITransacao. É utilizada exclusivamente para testar</text>
+      <text x="355" y="480" fill="#78350f" font-size="9.5" font-family="'Segoe UI', sans-serif">o lançamento de "Transação inválida".</text>
+    </g>
+
+    <line x1="620" y1="445" x2="670" y2="445" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Class: TransacaoEmprestimo -->
+    <g id="class-transacao-emprestimo">
+      <rect x="670" y="398" width="240" height="95" rx="6" fill="#ffffff" stroke="#6c757d" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <rect x="670" y="398" width="240" height="34" rx="6" fill="#f8f9fa"/>
+      <rect x="670" y="426" width="240" height="6" fill="#f8f9fa"/>
+      <line x1="670" y1="432" x2="910" y2="432" stroke="#6c757d" stroke-width="1"/>
+      <text x="790" y="420" fill="#495057" font-size="12" font-weight="700" font-family="'Segoe UI', sans-serif" text-anchor="middle">TransacaoEmprestimo</text>
+      <text x="684" y="456" fill="#495057" font-size="10.5" font-family="Consolas, monospace">+ executar(): String</text>
+      <text x="684" y="476" fill="#495057" font-size="10.5" font-family="Consolas, monospace">+ estornar(): String</text>
+    </g>
+  </svg>
+</body>
+</html>
