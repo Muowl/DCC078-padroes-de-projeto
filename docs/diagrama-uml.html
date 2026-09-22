@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama UML - Singleton</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f5f5f5; }
+        svg { display: block; width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="singleton-uml-title singleton-uml-desc">
+        <title id="singleton-uml-title">Diagrama de classes do padrão Singleton</title>
+        <desc id="singleton-uml-desc">Classe ConfiguracoesBiblioteca com uma instância estática, construtor privado e método estático de acesso.</desc>
+
+        <rect width="640" height="400" fill="#f5f5f5"/>
+
+        <rect x="120" y="60" width="400" height="280" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+        <rect x="120" y="60" width="400" height="64" rx="6" fill="rgba(235,108,54,0.10)"/>
+        <rect x="120" y="116" width="400" height="8" fill="rgba(235,108,54,0.10)"/>
+        <line x1="120" y1="124" x2="520" y2="124" stroke="rgba(235,108,54,0.40)" stroke-width="1"/>
+        <line x1="120" y1="208" x2="520" y2="208" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+
+        <text x="320" y="84" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SINGLETON</text>
+        <text x="320" y="106" fill="#2d3142" font-size="14" font-weight="600" font-family="Geist, sans-serif" text-anchor="middle">ConfiguracoesBiblioteca</text>
+
+        <text x="140" y="152" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">- instancia: ConfiguracoesBiblioteca {static}</text>
+        <text x="140" y="176" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">- nomeBiblioteca: String</text>
+        <text x="140" y="196" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">- diasEmprestimo: int</text>
+
+        <text x="140" y="240" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">- ConfiguracoesBiblioteca()</text>
+        <text x="140" y="268" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">+ getInstance(): ConfiguracoesBiblioteca {static}</text>
+        <text x="140" y="296" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">+ getNomeBiblioteca(): String</text>
+        <text x="140" y="316" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">+ getDiasEmprestimo(): int</text>
+    </svg>
+</body>
+</html>
