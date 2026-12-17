@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama UML - Melodia</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #ffffff; }
+        svg { display: block; width: 2680px; max-width: 100%; height: auto; }
+        .nome { font-family: 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; text-anchor: middle; fill: #2d3142; }
+        .membro { font-family: Consolas, monospace; font-size: 12px; fill: #2d3142; }
+        .tag { font-family: Consolas, monospace; font-size: 11px; text-anchor: middle; fill: #4f5d75; }
+    </style>
+</head>
+<body>
+<svg viewBox="0 0 2680 1040" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagrama-uml-title diagrama-uml-desc">
+    <title id="diagrama-uml-title">Diagrama de classes do sistema Melodia</title>
+    <desc id="diagrama-uml-desc">MelodiaFacade coordena catálogo, criação de mídias, playlists, importação, reprodução e avisos de lançamentos.</desc>
+    <defs>
+        <marker id="heranca" markerWidth="16" markerHeight="12" refX="16" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,16 6,0 12" fill="#ffffff" stroke="#2d3142"/></marker>
+        <marker id="associacao" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8" fill="none" stroke="#4f5d75"/></marker>
+        <marker id="agregacao" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 5,9 0,18 5,9 10" fill="#ffffff" stroke="#2d3142"/></marker>
+        <marker id="composicao" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 5,9 0,18 5,9 10" fill="#2d3142" stroke="#2d3142"/></marker>
+    </defs>
+    <rect width="2680" height="1040" fill="#ffffff"/>
+
+    <path d="M1080 220 V256 H210 V300" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <path d="M1080 220 V256 H580 V300" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <path d="M1080 220 V256 H970 V300" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <path d="M1080 220 V256 H1370 V300" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <path d="M1080 220 V256 H2060 V300" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <path d="M1360 130 H1755 V300" fill="none" stroke="#4f5d75" marker-end="url(#associacao)"/>
+    <rect x="1365" y="108" width="15" height="16" fill="#ffffff"/><text x="1368" y="120" class="membro">1</text>
+    <rect x="1760" y="278" width="15" height="16" fill="#ffffff"/><text x="1763" y="290" class="membro">1</text>
+    <path d="M2180 300 V140" fill="none" stroke="#2d3142" marker-end="url(#heranca)"/>
+    <path d="M2490 300 V120" fill="none" stroke="#2d3142" stroke-dasharray="5,4" marker-end="url(#heranca)"/>
+    <path d="M2270 90 H2340" fill="none" stroke="#4f5d75" marker-end="url(#associacao)"/>
+    <rect x="2301" y="68" width="36" height="16" fill="#ffffff"/><text x="2304" y="80" class="membro">0..*</text>
+    <path d="M210 540 V660" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <rect x="215" y="616" width="64" height="16" fill="#ffffff"/><text x="218" y="628" class="membro">«create»</text>
+    <path d="M380 710 H500" fill="none" stroke="#2d3142" marker-start="url(#agregacao)"/>
+    <rect x="463" y="688" width="36" height="16" fill="#ffffff"/><text x="466" y="700" class="membro">0..*</text>
+    <path d="M580 520 V660" fill="none" stroke="#2d3142" marker-start="url(#agregacao)"/>
+    <rect x="585" y="638" width="36" height="16" fill="#ffffff"/><text x="588" y="650" class="membro">0..*</text>
+    <path d="M850 368 V660" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <rect x="855" y="548" width="64" height="16" fill="#ffffff"/><text x="858" y="560" class="membro">«create»</text>
+    <path d="M1260 440 V600 H1100 V660" fill="none" stroke="#2d3142" stroke-dasharray="5,4" marker-end="url(#heranca)"/>
+    <path d="M1420 440 V660" fill="none" stroke="#4f5d75" marker-end="url(#associacao)"/>
+    <rect x="1425" y="636" width="15" height="16" fill="#ffffff"/><text x="1428" y="648" class="membro">1</text>
+    <path d="M1755 420 V660" fill="none" stroke="#4f5d75" marker-end="url(#associacao)"/>
+    <rect x="1760" y="636" width="15" height="16" fill="#ffffff"/><text x="1763" y="648" class="membro">1</text>
+    <path d="M595 920 V880 H710 V820" fill="none" stroke="#2d3142" marker-end="url(#heranca)"/>
+    <path d="M825 920 V880 H710 V820" fill="none" stroke="#2d3142" marker-end="url(#heranca)"/>
+    <path d="M1535 920 V860 H1810 V740" fill="none" stroke="#2d3142" stroke-dasharray="5,4" marker-end="url(#heranca)"/>
+    <path d="M1810 920 V860 H1810 V740" fill="none" stroke="#2d3142" stroke-dasharray="5,4" marker-end="url(#heranca)"/>
+    <path d="M2085 920 V860 H1810 V740" fill="none" stroke="#2d3142" stroke-dasharray="5,4" marker-end="url(#heranca)"/>
+
+    <g id="MelodiaFacade">
+        <rect x="800" y="40" width="560" height="180" rx="6" fill="#ffffff" stroke="#eb6c36"/>
+        <path d="M806 40 H1354 Q1360 40 1360 46 V76 H800 V46 Q800 40 806 40" fill="#fff1eb"/>
+        <text x="1080" y="63" class="nome">MelodiaFacade</text>
+        <line x1="800" y1="76" x2="1360" y2="76" stroke="#bfc0c0"/>
+        <text x="812" y="96" class="membro">- player: Player {readOnly}</text>
+        <line x1="800" y1="108" x2="1360" y2="108" stroke="#bfc0c0"/>
+        <text x="812" y="128" class="membro">+ cadastrar(String, String, String, int): Midia</text>
+        <text x="812" y="148" class="membro">+ importar(FaixaExterna): Midia</text>
+        <text x="812" y="168" class="membro">+ criarPlaylist(String, String...): Playlist</text>
+        <text x="812" y="188" class="membro">+ tocar(Playlist, OrdemReproducao): List&lt;String&gt;</text>
+        <text x="812" y="208" class="membro">+ lancar(Artista, String, int): Midia</text>
+    </g>
+    <g id="PlaylistBuilder">
+        <rect x="40" y="300" width="340" height="240" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M46 300 H374 Q380 300 380 306 V336 H40 V306 Q40 300 46 300" fill="#f1f3f5"/>
+        <text x="210" y="323" class="nome">PlaylistBuilder</text>
+        <line x1="40" y1="336" x2="380" y2="336" stroke="#bfc0c0"/>
+        <text x="52" y="356" class="membro">- nome: String</text>
+        <text x="52" y="376" class="membro">- descricao: String</text>
+        <text x="52" y="396" class="membro">- publica: boolean</text>
+        <text x="52" y="416" class="membro">- midias: List&lt;Midia&gt;</text>
+        <line x1="40" y1="428" x2="380" y2="428" stroke="#bfc0c0"/>
+        <text x="52" y="448" class="membro">+ nome(String): PlaylistBuilder</text>
+        <text x="52" y="468" class="membro">+ descricao(String): PlaylistBuilder</text>
+        <text x="52" y="488" class="membro">+ publica(): PlaylistBuilder</text>
+        <text x="52" y="508" class="membro">+ adicionar(Midia): PlaylistBuilder</text>
+        <text x="52" y="528" class="membro">+ construir(): Playlist</text>
+    </g>
+    <g id="Catalogo">
+        <rect x="420" y="300" width="320" height="220" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M426 300 H734 Q740 300 740 306 V336 H420 V306 Q420 300 426 300" fill="#f1f3f5"/>
+        <text x="580" y="323" class="nome">Catalogo</text>
+        <line x1="420" y1="336" x2="740" y2="336" stroke="#bfc0c0"/>
+        <text x="432" y="356" class="membro">- instancia: Catalogo {static}</text>
+        <text x="432" y="376" class="membro">- midias: List&lt;Midia&gt;</text>
+        <line x1="420" y1="388" x2="740" y2="388" stroke="#bfc0c0"/>
+        <text x="432" y="408" class="membro">- Catalogo()</text>
+        <text x="432" y="428" class="membro">+ getInstancia(): Catalogo {static}</text>
+        <text x="432" y="448" class="membro">+ adicionar(Midia): void</text>
+        <text x="432" y="468" class="membro">+ buscar(String): Midia</text>
+        <text x="432" y="488" class="membro">+ getTotal(): int</text>
+        <text x="432" y="508" class="membro">+ limpar(): void</text>
+    </g>
+    <g id="MidiaFactory">
+        <rect x="780" y="300" width="380" height="68" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M786 300 H1154 Q1160 300 1160 306 V336 H780 V306 Q780 300 786 300" fill="#f1f3f5"/>
+        <text x="970" y="323" class="nome">MidiaFactory</text>
+        <line x1="780" y1="336" x2="1160" y2="336" stroke="#bfc0c0"/>
+        <text x="792" y="356" class="membro">+ criar(String, String, String, int): Midia {static}</text>
+    </g>
+    <g id="FaixaExternaAdapter">
+        <rect x="1200" y="300" width="340" height="140" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1206 300 H1534 Q1540 300 1540 306 V336 H1200 V306 Q1200 300 1206 300" fill="#f1f3f5"/>
+        <text x="1370" y="323" class="nome">FaixaExternaAdapter</text>
+        <line x1="1200" y1="336" x2="1540" y2="336" stroke="#bfc0c0"/>
+        <text x="1212" y="356" class="membro">- faixa: FaixaExterna {readOnly}</text>
+        <line x1="1200" y1="368" x2="1540" y2="368" stroke="#bfc0c0"/>
+        <text x="1212" y="388" class="membro">+ getTitulo(): String</text>
+        <text x="1212" y="408" class="membro">+ getAutor(): String</text>
+        <text x="1212" y="428" class="membro">+ getDuracaoSegundos(): int</text>
+    </g>
+    <g id="Player">
+        <rect x="1590" y="300" width="330" height="120" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1596 300 H1914 Q1920 300 1920 306 V336 H1590 V306 Q1590 300 1596 300" fill="#f1f3f5"/>
+        <text x="1755" y="323" class="nome">Player</text>
+        <line x1="1590" y1="336" x2="1920" y2="336" stroke="#bfc0c0"/>
+        <text x="1602" y="356" class="membro">- ordem: OrdemReproducao</text>
+        <line x1="1590" y1="368" x2="1920" y2="368" stroke="#bfc0c0"/>
+        <text x="1602" y="388" class="membro">+ setOrdem(OrdemReproducao): void</text>
+        <text x="1602" y="408" class="membro">+ tocar(Playlist): List&lt;String&gt;</text>
+    </g>
+    <g id="Artista">
+        <rect x="1970" y="300" width="300" height="120" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1976 300 H2264 Q2270 300 2270 306 V336 H1970 V306 Q1970 300 1976 300" fill="#f1f3f5"/>
+        <text x="2120" y="323" class="nome">Artista</text>
+        <line x1="1970" y1="336" x2="2270" y2="336" stroke="#bfc0c0"/>
+        <text x="1982" y="356" class="membro">- nome: String {readOnly}</text>
+        <line x1="1970" y1="368" x2="2270" y2="368" stroke="#bfc0c0"/>
+        <text x="1982" y="388" class="membro">+ getNome(): String</text>
+        <text x="1982" y="408" class="membro">+ anunciar(Midia): void</text>
+    </g>
+    <g id="Observable">
+        <rect x="1970" y="40" width="300" height="100" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1976 40 H2264 Q2270 40 2270 46 V88 H1970 V46 Q1970 40 1976 40" fill="#f1f3f5"/>
+        <text x="2120" y="59" class="tag">«java.util»</text>
+        <text x="2120" y="78" class="nome">Observable</text>
+        <line x1="1970" y1="88" x2="2270" y2="88" stroke="#bfc0c0"/>
+        <text x="1982" y="108" class="membro">+ addObserver(Observer): void</text>
+        <text x="1982" y="128" class="membro">+ notifyObservers(Object): void</text>
+    </g>
+    <g id="Observer">
+        <rect x="2340" y="40" width="300" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M2346 40 H2634 Q2640 40 2640 46 V88 H2340 V46 Q2340 40 2346 40" fill="#f1f3f5"/>
+        <text x="2490" y="59" class="tag">«interface»</text>
+        <text x="2490" y="78" class="nome">Observer</text>
+        <line x1="2340" y1="88" x2="2640" y2="88" stroke="#bfc0c0"/>
+        <text x="2352" y="108" class="membro">+ update(Observable, Object): void</text>
+    </g>
+    <g id="Usuario">
+        <rect x="2340" y="300" width="300" height="180" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M2346 300 H2634 Q2640 300 2640 306 V336 H2340 V306 Q2340 300 2346 300" fill="#f1f3f5"/>
+        <text x="2490" y="323" class="nome">Usuario</text>
+        <line x1="2340" y1="336" x2="2640" y2="336" stroke="#bfc0c0"/>
+        <text x="2352" y="356" class="membro">- nome: String {readOnly}</text>
+        <text x="2352" y="376" class="membro">- notificacoes: List&lt;String&gt;</text>
+        <line x1="2340" y1="388" x2="2640" y2="388" stroke="#bfc0c0"/>
+        <text x="2352" y="408" class="membro">+ seguir(Artista): void</text>
+        <text x="2352" y="428" class="membro">+ deixarDeSeguir(Artista): void</text>
+        <text x="2352" y="448" class="membro">+ getNotificacoes(): List&lt;String&gt;</text>
+        <text x="2352" y="468" class="membro">+ update(Observable, Object): void</text>
+    </g>
+    <g id="Playlist">
+        <rect x="40" y="660" width="340" height="160" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M46 660 H374 Q380 660 380 666 V696 H40 V666 Q40 660 46 660" fill="#f1f3f5"/>
+        <text x="210" y="683" class="nome">Playlist</text>
+        <line x1="40" y1="696" x2="380" y2="696" stroke="#bfc0c0"/>
+        <text x="52" y="716" class="membro">- nome: String {readOnly}</text>
+        <text x="52" y="736" class="membro">- descricao: String {readOnly}</text>
+        <text x="52" y="756" class="membro">- publica: boolean {readOnly}</text>
+        <text x="52" y="776" class="membro">- midias: List&lt;Midia&gt; {readOnly}</text>
+        <line x1="40" y1="788" x2="380" y2="788" stroke="#bfc0c0"/>
+        <text x="52" y="808" class="membro">+ getDuracaoTotal(): int</text>
+    </g>
+    <g id="Midia">
+        <rect x="500" y="660" width="420" height="160" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M506 660 H914 Q920 660 920 666 V696 H500 V666 Q500 660 506 660" fill="#f1f3f5"/>
+        <text x="710" y="683" class="nome" font-style="italic">Midia</text>
+        <line x1="500" y1="696" x2="920" y2="696" stroke="#bfc0c0"/>
+        <text x="512" y="716" class="membro">- titulo: String {readOnly}</text>
+        <text x="512" y="736" class="membro">- autor: String {readOnly}</text>
+        <text x="512" y="756" class="membro">- duracaoSegundos: int {readOnly}</text>
+        <line x1="500" y1="768" x2="920" y2="768" stroke="#bfc0c0"/>
+        <text x="512" y="788" class="membro">+ getTipo(): String</text>
+        <text x="512" y="808" class="membro">+ descrever(): String</text>
+    </g>
+    <g id="FaixaImportavel">
+        <rect x="960" y="660" width="280" height="120" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M966 660 H1234 Q1240 660 1240 666 V708 H960 V666 Q960 660 966 660" fill="#f1f3f5"/>
+        <text x="1100" y="679" class="tag">«interface»</text>
+        <text x="1100" y="698" class="nome">FaixaImportavel</text>
+        <line x1="960" y1="708" x2="1240" y2="708" stroke="#bfc0c0"/>
+        <text x="972" y="728" class="membro">+ getTitulo(): String</text>
+        <text x="972" y="748" class="membro">+ getAutor(): String</text>
+        <text x="972" y="768" class="membro">+ getDuracaoSegundos(): int</text>
+    </g>
+    <g id="FaixaExterna">
+        <rect x="1280" y="660" width="280" height="108" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1286 660 H1554 Q1560 660 1560 666 V696 H1280 V666 Q1280 660 1286 660" fill="#f1f3f5"/>
+        <text x="1420" y="683" class="nome">FaixaExterna</text>
+        <line x1="1280" y1="696" x2="1560" y2="696" stroke="#bfc0c0"/>
+        <text x="1292" y="716" class="membro">+ getTrackName(): String</text>
+        <text x="1292" y="736" class="membro">+ getArtistName(): String</text>
+        <text x="1292" y="756" class="membro">+ getDurationMillis(): long</text>
+    </g>
+    <g id="OrdemReproducao">
+        <rect x="1610" y="660" width="400" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1616 660 H2004 Q2010 660 2010 666 V708 H1610 V666 Q1610 660 1616 660" fill="#f1f3f5"/>
+        <text x="1810" y="679" class="tag">«interface»</text>
+        <text x="1810" y="698" class="nome">OrdemReproducao</text>
+        <line x1="1610" y1="708" x2="2010" y2="708" stroke="#bfc0c0"/>
+        <text x="1622" y="728" class="membro">+ ordenar(List&lt;Midia&gt;): List&lt;Midia&gt;</text>
+    </g>
+    <g id="Musica">
+        <rect x="500" y="920" width="190" height="68" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M506 920 H684 Q690 920 690 926 V956 H500 V926 Q500 920 506 920" fill="#f1f3f5"/>
+        <text x="595" y="943" class="nome">Musica</text>
+        <line x1="500" y1="956" x2="690" y2="956" stroke="#bfc0c0"/>
+        <text x="512" y="976" class="membro">+ getTipo(): String</text>
+    </g>
+    <g id="Podcast">
+        <rect x="730" y="920" width="190" height="68" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M736 920 H914 Q920 920 920 926 V956 H730 V926 Q730 920 736 920" fill="#f1f3f5"/>
+        <text x="825" y="943" class="nome">Podcast</text>
+        <line x1="730" y1="956" x2="920" y2="956" stroke="#bfc0c0"/>
+        <text x="742" y="976" class="membro">+ getTipo(): String</text>
+    </g>
+    <g id="OrdemSequencial">
+        <rect x="1405" y="920" width="260" height="68" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1411 920 H1659 Q1665 920 1665 926 V956 H1405 V926 Q1405 920 1411 920" fill="#f1f3f5"/>
+        <text x="1535" y="943" class="nome">OrdemSequencial</text>
+        <line x1="1405" y1="956" x2="1665" y2="956" stroke="#bfc0c0"/>
+        <text x="1417" y="976" class="membro">+ ordenar(List&lt;Midia&gt;): List&lt;Midia&gt;</text>
+    </g>
+    <g id="OrdemAlfabetica">
+        <rect x="1680" y="920" width="260" height="68" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1686 920 H1934 Q1940 920 1940 926 V956 H1680 V926 Q1680 920 1686 920" fill="#f1f3f5"/>
+        <text x="1810" y="943" class="nome">OrdemAlfabetica</text>
+        <line x1="1680" y1="956" x2="1940" y2="956" stroke="#bfc0c0"/>
+        <text x="1692" y="976" class="membro">+ ordenar(List&lt;Midia&gt;): List&lt;Midia&gt;</text>
+    </g>
+    <g id="OrdemAleatoria">
+        <rect x="1955" y="920" width="260" height="68" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M1961 920 H2209 Q2215 920 2215 926 V956 H1955 V926 Q1955 920 1961 920" fill="#f1f3f5"/>
+        <text x="2085" y="943" class="nome">OrdemAleatoria</text>
+        <line x1="1955" y1="956" x2="2215" y2="956" stroke="#bfc0c0"/>
+        <text x="1967" y="976" class="membro">+ ordenar(List&lt;Midia&gt;): List&lt;Midia&gt;</text>
+    </g>
+</svg>
+</body>
+</html>
