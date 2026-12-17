@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  POM agregador: permite compilar e testar todos os projetos com um único
+  `mvn test` na raiz. Cada pasta continua sendo um projeto Maven independente.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>br.ufjf.dcc</groupId>
+    <artifactId>padroes-de-projeto</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>DCC078 - Padrões de Projeto</name>
+
+    <modules>
+        <!-- Criacionais -->
+        <module>criacionais/singleton</module>
+        <module>criacionais/factory-method</module>
+        <module>criacionais/abstract-factory</module>
+        <module>criacionais/builder</module>
+        <module>criacionais/prototype</module>
+
+        <!-- Estruturais -->
+        <module>estruturais/adapter</module>
+        <module>estruturais/bridge</module>
+        <module>estruturais/composite</module>
+        <module>estruturais/decorator</module>
+        <module>estruturais/facade</module>
+        <module>estruturais/flyweight</module>
+        <module>estruturais/proxy</module>
+
+        <!-- Comportamentais -->
+        <module>comportamentais/chain-of-responsibility</module>
+        <module>comportamentais/command</module>
+        <module>comportamentais/interpreter</module>
+        <module>comportamentais/iterator</module>
+        <module>comportamentais/mediator</module>
+        <module>comportamentais/memento</module>
+        <module>comportamentais/observer</module>
+        <module>comportamentais/state</module>
+        <module>comportamentais/strategy</module>
+        <module>comportamentais/template-method</module>
+        <module>comportamentais/visitor</module>
+
+        <!-- Integrações -->
+        <module>integracoes/singleton-factory-abstract-factory</module>
+        <module>integracoes/strategy-factory-template-singleton</module>
+        <module>integracoes/state-observer</module>
+
+        <!-- Trabalho final -->
+        <module>trabalho-final/melodia</module>
+    </modules>
+</project>
