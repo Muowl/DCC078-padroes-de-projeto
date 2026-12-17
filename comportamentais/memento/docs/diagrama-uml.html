@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama UML - Memento</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #ffffff; }
+        svg { display: block; width: 1180px; max-width: 100%; height: auto; }
+        .nome { font-family: 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; text-anchor: middle; fill: #2d3142; }
+        .membro { font-family: Consolas, monospace; font-size: 12px; fill: #2d3142; }
+        .tag { font-family: Consolas, monospace; font-size: 11px; text-anchor: middle; fill: #4f5d75; }
+    </style>
+</head>
+<body>
+<svg viewBox="0 0 1180 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagrama-uml-title diagrama-uml-desc">
+    <title id="diagrama-uml-title">Diagrama de classes do padrão Memento</title>
+    <desc id="diagrama-uml-desc">EditorTexto cria objetos EstadoEditor com seu estado e os restaura depois; Historico guarda os estados sem alterá-los.</desc>
+    <defs>
+        <marker id="heranca" markerWidth="16" markerHeight="12" refX="16" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,16 6,0 12" fill="#ffffff" stroke="#2d3142"/></marker>
+        <marker id="associacao" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8" fill="none" stroke="#4f5d75"/></marker>
+        <marker id="agregacao" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 5,9 0,18 5,9 10" fill="#ffffff" stroke="#2d3142"/></marker>
+        <marker id="composicao" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 5,9 0,18 5,9 10" fill="#2d3142" stroke="#2d3142"/></marker>
+    </defs>
+    <rect width="1180" height="510" fill="#ffffff"/>
+
+    <path d="M560 90 H720" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+    <rect x="600" y="97" width="80" height="17" fill="#ffffff"/><text x="640" y="110" class="tag">«create»</text>
+    <line x1="930" y1="330" x2="930" y2="180" stroke="#2d3142" marker-start="url(#agregacao)"/>
+    <rect x="938" y="192" width="40" height="16" fill="#ffffff"/><text x="940" y="204" class="membro">0..*</text>
+    <path d="M720 390 H300 V260" fill="none" stroke="#4f5d75" stroke-dasharray="5,4" marker-end="url(#associacao)"/>
+
+    <g id="editor-texto">
+        <rect x="40" y="40" width="520" height="220" rx="6" fill="#ffffff" stroke="#eb6c36"/>
+        <rect x="40" y="40" width="520" height="220" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36"/>
+        <path d="M46 40 H554 Q560 40 560 46 V76 H40 V46 Q40 40 46 40" fill="#fff1eb"/>
+        <text x="300" y="63" class="nome">EditorTexto</text>
+        <line x1="40" y1="76" x2="560" y2="76" stroke="#bfc0c0"/>
+        <text x="54" y="96" class="membro">- texto: String</text>
+        <text x="54" y="116" class="membro">- tamanhoFonte: int</text>
+        <line x1="40" y1="128" x2="560" y2="128" stroke="#bfc0c0"/>
+        <text x="54" y="148" class="membro">+ escrever(String): void</text>
+        <text x="54" y="168" class="membro">+ setTamanhoFonte(int): void</text>
+        <text x="54" y="188" class="membro">+ getTexto(): String</text>
+        <text x="54" y="208" class="membro">+ getTamanhoFonte(): int</text>
+        <text x="54" y="228" class="membro">+ salvar(): EstadoEditor</text>
+        <text x="54" y="248" class="membro">+ restaurar(EstadoEditor): void</text>
+    </g>
+    <g id="estado-editor">
+        <rect x="720" y="40" width="420" height="140" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M726 40 H1134 Q1140 40 1140 46 V76 H720 V46 Q720 40 726 40" fill="#f1f3f5"/>
+        <text x="930" y="63" class="nome">EstadoEditor</text>
+        <line x1="720" y1="76" x2="1140" y2="76" stroke="#bfc0c0"/>
+        <text x="734" y="96" class="membro">- texto: String {readOnly}</text>
+        <text x="734" y="116" class="membro">- tamanhoFonte: int {readOnly}</text>
+        <line x1="720" y1="128" x2="1140" y2="128" stroke="#bfc0c0"/>
+        <text x="734" y="148" class="membro">~ getTexto(): String</text>
+        <text x="734" y="168" class="membro">~ getTamanhoFonte(): int</text>
+    </g>
+    <g id="historico">
+        <rect x="720" y="330" width="420" height="140" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <path d="M726 330 H1134 Q1140 330 1140 336 V366 H720 V336 Q720 330 726 330" fill="#f1f3f5"/>
+        <text x="930" y="353" class="nome">Historico</text>
+        <line x1="720" y1="366" x2="1140" y2="366" stroke="#bfc0c0"/>
+        <text x="734" y="386" class="membro">- estados: Deque&lt;EstadoEditor&gt; {readOnly}</text>
+        <line x1="720" y1="398" x2="1140" y2="398" stroke="#bfc0c0"/>
+        <text x="734" y="418" class="membro">+ guardar(EstadoEditor): void</text>
+        <text x="734" y="438" class="membro">+ desfazer(EditorTexto): boolean</text>
+        <text x="734" y="458" class="membro">+ getTotalEstados(): int</text>
+    </g>
+</svg>
+</body>
+</html>
